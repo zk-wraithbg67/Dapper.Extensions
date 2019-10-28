@@ -65,14 +65,14 @@ namespace ConsoleApp
 
             DapperFactory.Step(context =>
             {
-                var dapper = context.GetService<IDapper>();
+                var dapper = context.ResolveDapper();
                 var query = dapper.Query("select * from Contact;");
                 Console.WriteLine(JsonConvert.SerializeObject(query));
             });
 
             DapperFactory.StepAsync(async context =>
             {
-                var dapper = context.GetService<IDapper>();
+                var dapper = context.ResolveDapper();
                 var queryAsync = await dapper.QueryAsync("select * from Contact;");
                 Console.WriteLine(JsonConvert.SerializeObject(queryAsync));
             }).Wait();
@@ -103,14 +103,14 @@ namespace ConsoleApp
 
             var result1 = DapperFactory.Step(context =>
             {
-                var dapper = context.GetService<IDapper>();
+                var dapper = context.ResolveDapper();
                 return dapper.Query("select * from Contact;");
             });
             Console.WriteLine(JsonConvert.SerializeObject(result1));
 
             var result2 = DapperFactory.StepAsync(context =>
             {
-                var dapper = context.GetService<IDapper>();
+                var dapper = context.ResolveDapper();
                 return dapper.QueryAsync("select * from Contact;");
             }).Result;
             Console.WriteLine(JsonConvert.SerializeObject(result2));
